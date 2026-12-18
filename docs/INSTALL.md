@@ -1,0 +1,107 @@
+# 用户安装指南
+
+Rex 没有「插件商店」。安装方式：**克隆本仓库 → 运行安装脚本 → 重载 Rex 配置**。
+
+## 前置条件
+
+| 依赖 | 用途 |
+|------|------|
+| [Rex](https://www.superlogical.com/rex/) | 终端多窗格；本机需能运行 `rex` 且 server 已启动 |
+| `claude` | 左侧 Lead 窗格（Claude Code） |
+| `oi` | 右侧 4 个 Worker 窗格（可改 `local.lua`） |
+| `jq` | `orchestrator-registry.sh` / accept 脚本 |
+| `git` | 可选：worktree 脚本 |
+
+## 标准安装（推荐）
+
+```bash
+# 1. 克隆
+git clone https://github.com/songjingwei/rex-orchestrator.git
+cd rex-orchestrator
+
+# 2. 安装到 Rex 配置目录（默认符号链接，更新仓库即生效）
+./bin/install.sh
+
+# 3. 让 Rex 加载新配置（必须在 server 本机执行）
+rex config reload
+```
+
+安装脚本会：
+
+- 将 `rex/orchestrator/` 链到或复制到 `~/.config/rex/orchestrator/`
+- 在 `~/.config/rex/init.lua` **末尾追加**一段带标记的配置（重复运行不会重复追加）
+- 若没有则生成 `~/.config/rex/orchestrator/local.lua`（本地路径、命令）
+- 创建 `~/.local/share/rex-orchestrator/registries/`
+
+## 安装方式对比
+
+| 命令 | 行为 | 适合谁 |
+|------|------|--------|
+| `./bin/install.sh` 或 `--symlink` | `~/.config/rex/orchestrator` → 仓库内 Lua | 会 `git pull` 更新的人 |
+| `./bin/install.sh --copy` | 复制 Lua 到配置目录，与仓库脱钩 | 只装一次、自己改配置的人 |
+
+**符号链接时请不要删除克隆目录**，否则 Rex 会找不到模块。
+
+## 安装后配置（必做一项）
+
+编辑 `~/.config/rex/orchestrator/local.lua`，至少设置默认项目路径：
+
+```lua
+return {
+  default_project = "/Users/you/src/my-app",
+}
+```
+
+改完后：`rex config reload`。
+
+## 可选步骤
+
+### 把脚本加入 PATH
+
+```bash
+export PATH="$PATH:$HOME/src/rex-orchestrator/bin"   # 写入 ~/.zshrc
+```
+
+或始终用绝对路径调用 `.../rex-orchestrator/bin/orchestrator-registry.sh`。
+
+### Lead 的 Claude / Skill
+
+- 把 `templates/CLAUDE-lead.md` 内容合并进项目的 `CLAUDE.md`，或
+- 链接 skill：
+  ```bash
+  ln -s "$PWD/skills/rex-orchestrator-lead" ~/.agents/skills/rex-orchestrator-lead
+  ```
+
+### Rex for Mac：用 Cmd+T 打开编排布局
+
+在命令面板搜索 **Keyboard Shortcuts**，把 **New Tab** 绑到 action `orchestrator_tab`（或继续用 `Ctrl+b` `c`）。
+
+## 验证安装
+
+```bash
+rex config check          # 应显示 actions: 1，无 error
+rex do orchestrator_tab project=$HOME   # 应返回 window_id、registry 路径
+```
+
+在 Rex 里按 `Ctrl+b` 再按 `c`，应出现左侧 Claude、右侧 4 个 oi 的标签页。
+
+## 卸载
+
+```bash
+cd /path/to/rex-orchestrator
+./bin/install.sh --uninstall
+rex config reload
+```
+
+不会自动删除 `~/.local/share/rex-orchestrator/` 下的 registry 文件。
+
+## 常见问题
+
+**`rex config check` 报错 orchestrator**  
+检查 `~/.config/rex/orchestrator/` 是否存在且 `init.lua` 里仍有 `require("orchestrator")` 块。
+
+**`rex config reload` 在 SSH 远端失败**  
+配置只能在 **Rex server 所在机器** 上 reload。
+
+**想改 Worker 数量或命令**  
+在 `local.lua` 里覆盖 `worker_command`、`lead_command` 等（见 `defaults.lua` 字段名）。
