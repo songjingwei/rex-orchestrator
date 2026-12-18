@@ -213,11 +213,13 @@ rex send-key -b 'block:...' enter
 ```bash
 git clone https://github.com/songjingwei/rex-orchestrator.git
 cd rex-orchestrator
-./bin/install.sh --symlink
-./bin/orchestrator-config.sh    # 或编辑 user.json
+./bin/install.sh --symlink    # Windows: .\bin\install.ps1 or Git Bash
+./bin/orchestrator-config.sh
 rex config reload
 ./bin/orchestrator-selftest.sh
 ```
+
+Windows / Linux path details: **`docs/PLATFORMS.md`**.
 
 可选安装 Skill（oi / Cursor 等）：
 

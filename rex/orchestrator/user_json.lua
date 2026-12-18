@@ -2,7 +2,8 @@
 local M = {}
 
 function M.default_path()
-  return (os.getenv("HOME") or "") .. "/.config/rex-orchestrator/user.json"
+  local paths = require("orchestrator.paths")
+  return paths.join(paths.orchestrator_config_dir(), "user.json")
 end
 
 local function merge_role(cfg, role, t)

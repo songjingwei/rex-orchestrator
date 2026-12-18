@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Print latest registry, list registries, or one by window id / suffix.
 set -euo pipefail
-REG_DIR="${REGISTRY_DIR:-$HOME/.local/share/rex-orchestrator/registries}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=lib/paths.sh
+source "$SCRIPT_DIR/lib/paths.sh"
+REG_DIR="$(orch_registry_dir)"
 
 safe_window_filename() {
   # Match rex/orchestrator/registry.lua: gsub("[^%w%-_:]", "_")
@@ -27,8 +30,15 @@ print_latest() {
     echo "No registries at $REG_DIR" >&2
     exit 1
   fi
-  local latest
-  latest=$(ls -t "$REG_DIR"/*.json 2>/dev/null | head -1 || true)
+  local latest best_time=-1 f updated
+  shopt -s nullglob
+  for f in "$REG_DIR"/*.json; do
+    updated=$(jq -r '.updated_at // 0' "$f" 2>/dev/null || echo 0)
+    if [[ "$updated" -gt "$best_time" ]]; then
+      best_time=$updated
+      latest=$f
+    fi
+  done
   if [[ -z "${latest:-}" ]]; then
     echo "No registry files in $REG_DIR" >&2
     exit 1

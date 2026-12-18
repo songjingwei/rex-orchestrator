@@ -2,7 +2,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-REX_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/rex"
+BIN_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=lib/paths.sh
+source "$BIN_DIR/lib/paths.sh"
+REX_CONFIG_DIR="$(rex_config_dir)"
 ORCH_SRC="$ROOT/rex/orchestrator"
 ORCH_DST="$REX_CONFIG_DIR/orchestrator"
 INIT="$REX_CONFIG_DIR/init.lua"
@@ -30,8 +33,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 mkdir -p "$REX_CONFIG_DIR"
-mkdir -p "$HOME/.local/share/rex-orchestrator/registries"
-USER_CFG_DIR="$HOME/.config/rex-orchestrator"
+mkdir -p "$(orch_registry_dir)"
+USER_CFG_DIR="$(orch_config_dir)"
 mkdir -p "$USER_CFG_DIR"
 if [[ ! -f "$USER_CFG_DIR/user.json" && -f "$ROOT/templates/user.json.example" ]]; then
   cp "$ROOT/templates/user.json.example" "$USER_CFG_DIR/user.json"

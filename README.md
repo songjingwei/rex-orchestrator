@@ -29,12 +29,23 @@ Run local checks: `./bin/orchestrator-selftest.sh`. See [docs/ROADMAP.md](docs/R
 
 ## Install
 
+**Platforms:** [docs/PLATFORMS.md](docs/PLATFORMS.md) (Windows / Linux / macOS)
+
 **[Full install guide (中文)](docs/INSTALL.md)**
+
+**macOS / Linux:**
 
 ```bash
 git clone https://github.com/songjingwei/rex-orchestrator.git
 cd rex-orchestrator
 ./bin/install.sh
+rex config reload
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\bin\install.ps1
 rex config reload
 ```
 

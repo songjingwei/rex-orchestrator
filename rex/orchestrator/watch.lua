@@ -72,12 +72,8 @@ end
 
 local function tick()
   local dir = cfg.registry_dir
-  local pipe = io.popen(string.format("ls %q/*.json 2>/dev/null", dir))
-  if pipe then
-    for path in pipe:lines() do
-      check_registry(path)
-    end
-    pipe:close()
+  for _, path in ipairs(registry.list_json_files(dir)) do
+    check_registry(path)
   end
   rex.after(INTERVAL, tick)
 end

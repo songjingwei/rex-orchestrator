@@ -1,3 +1,5 @@
+local paths = require("orchestrator.paths")
+
 return {
   worker_count = 4,
   worker_labels = { "W1", "W2", "W3", "W4" },
@@ -24,8 +26,8 @@ return {
 
   window_label = "Orchestrator",
   lead_label = "Lead",
-  registry_dir = os.getenv("HOME") .. "/.local/share/rex-orchestrator/registries",
-  default_project = os.getenv("HOME") .. "/Projects",
+  registry_dir = paths.registry_dir(),
+  default_project = paths.home_dir(),
   worker_cwd = {},
   terminal_flavor = "com.superlogical.terminal.shell",
   terminal_exit = { on_completion = false },

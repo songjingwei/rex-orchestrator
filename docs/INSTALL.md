@@ -2,6 +2,8 @@
 
 Rex 没有「插件商店」。安装方式：**克隆本仓库 → 运行安装脚本 → 重载 Rex 配置**。
 
+**系统差异：** [PLATFORMS.md](PLATFORMS.md)（Windows 请用 `bin\install.ps1` 或 Git Bash）
+
 ## 前置条件
 
 | 依赖 | 用途 |

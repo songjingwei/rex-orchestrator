@@ -3,7 +3,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-CONFIG_DIR="${ORCHESTRATOR_CONFIG_DIR:-$HOME/.config/rex-orchestrator}"
+BIN_DIR="$(cd "$(dirname "$0")" && pwd)"
+# shellcheck source=lib/paths.sh
+source "$BIN_DIR/lib/paths.sh"
+CONFIG_DIR="$(orch_config_dir)"
 CONFIG_FILE="$CONFIG_DIR/user.json"
 EXAMPLE="$ROOT/templates/user.json.example"
 

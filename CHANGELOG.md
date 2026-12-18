@@ -4,6 +4,11 @@
 
 ### Agent 文档
 
+### Cross-platform
+
+- Windows: `bin/install.ps1`, path helpers, portable registry listing (see `docs/PLATFORMS.md`)
+- `rex/orchestrator/paths.lua`, `bin/lib/paths.sh`
+
 - [docs/AGENT-GUIDE.md](docs/AGENT-GUIDE.md) — Lead / Worker / 安装 Agent 教程
 - `skills/rex-orchestrator-worker`; Lead skill 指向 AGENT-GUIDE
 
