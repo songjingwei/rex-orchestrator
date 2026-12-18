@@ -7,12 +7,12 @@ return {
   lead_binary = "claude",
   lead_model = nil,           -- e.g. "sonnet", "opus"
   lead_agent = nil,           -- Claude Code sub-agent name
-  lead_extra_args = {},
+  lead_extra_args = { "--dangerously-skip-permissions" },
 
   -- Workers: default for W1–W4
   worker_binary = "oi",
   worker_model = nil,         -- e.g. "anthropic/claude-sonnet-4-6"
-  worker_extra_args = { "--no-save" },
+  worker_extra_args = { "--no-save", "--yolo" },
 
   -- Optional per-pane overrides
   -- workers = {

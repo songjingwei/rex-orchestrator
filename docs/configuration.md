@@ -56,5 +56,7 @@ See previous sections in git history or `templates/local.lua.example` for `lead_
 
 ## Model flags
 
-- **claude**: `--model`, `--agent`
-- **oi**: `-m provider/model` (`oi models`)
+- **claude**: `--model`, `--agent`; default yolo: `--dangerously-skip-permissions` (in `extra_args`)
+- **oi**: `-m provider/model`; default yolo: `--yolo` (with `--no-save` in defaults)
+
+To disable: remove those entries from `user.json` `extra_args` or `local.lua` `lead_extra_args` / `worker_extra_args`, then `rex config reload`.

@@ -8,7 +8,7 @@ return {
   lead_model = nil,
   lead_agent = nil,
   lead_harness = nil,
-  lead_extra_args = {},
+  lead_extra_args = { "--dangerously-skip-permissions" },
   lead_command = nil,
 
   -- Workers (implementation). Default for all panes; per-label overrides in workers.Wn.
@@ -16,7 +16,7 @@ return {
   worker_model = nil,
   worker_agent = nil,
   worker_harness = nil,
-  worker_extra_args = { "--no-save" },
+  worker_extra_args = { "--no-save", "--yolo" },
   worker_command = nil,
 
   -- Optional per-worker overrides: workers.W1 = { model = "...", binary = "oi", command = { ... } }

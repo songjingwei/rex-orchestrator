@@ -4,12 +4,12 @@
     "binary": "claude",
     "model": null,
     "agent": null,
-    "extra_args": []
+    "extra_args": ["--dangerously-skip-permissions"]
   },
   "workers": {
     "binary": "oi",
     "model": null,
-    "extra_args": ["--no-save"]
+    "extra_args": ["--no-save", "--yolo"]
   },
   "workers_overrides": {}
 }
