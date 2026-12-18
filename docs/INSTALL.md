@@ -44,15 +44,16 @@ rex config reload
 
 ## 安装后配置（必做一项）
 
-编辑 `~/.config/rex/orchestrator/local.lua`，至少设置默认项目路径：
+运行向导（推荐，不用写 Lua）：
 
-```lua
-return {
-  default_project = "/Users/you/src/my-app",
-}
+```bash
+./bin/orchestrator-config.sh
+rex config reload
 ```
 
-改完后：`rex config reload`。
+或编辑 `~/.config/rex-orchestrator/user.json`（安装时自动创建）。
+
+高级用户仍可用 `~/.config/rex/orchestrator/local.lua`。
 
 ## 可选步骤
 

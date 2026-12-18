@@ -5,6 +5,7 @@
 ### Agents and models
 
 - `lead_*` / `worker_*` semantic config; `workers.Wn` per-pane overrides (`commands.lua`).
+- **Easier setup:** `user.json` + `bin/orchestrator-config.sh` wizard; one-off `orchestrator_tab` args.
 - Registry: `worker_commands`, `worker_reset_shells`; accept/reset use per worker.
 - [docs/configuration.md](docs/configuration.md).
 

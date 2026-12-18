@@ -21,7 +21,7 @@ This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex co
 - [oi](https://github.com/superlogical/oi) (or another worker CLI) on `PATH`
 - `jq` for install script and registry lookup (recommended)
 
-Configure lead/worker agents and models in `~/.config/rex/orchestrator/local.lua` ([docs/configuration.md](docs/configuration.md)) (created from `templates/local.lua.example` on install). Defaults live in `defaults.lua`.
+Configure agents: run **`./bin/orchestrator-config.sh`** or edit `~/.config/rex-orchestrator/user.json` ([docs/configuration.md](docs/configuration.md)). Optional: `local.lua` for advanced overrides.
 
 Run local checks: `./bin/orchestrator-selftest.sh`. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/publishing.md](docs/publishing.md).
 

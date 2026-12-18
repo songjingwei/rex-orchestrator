@@ -1,6 +1,7 @@
 local cfg = require("orchestrator.config")
 local layout = require("orchestrator.layout")
 local registry = require("orchestrator.registry")
+local overrides = require("orchestrator.overrides")
 
 require("orchestrator.actions_reset")
 
@@ -17,38 +18,46 @@ rex.action{
   description = "Open a tab with configured lead and worker agents (see local.lua).",
   category    = "Orchestrator",
   keywords    = "agent claude oi layout tab",
-  args        = { project = "string?" },
+  args        = {
+    project       = "string?",
+    lead_binary   = "string?",
+    lead_model    = "string?",
+    lead_agent    = "string?",
+    worker_binary = "string?",
+    worker_model  = "string?",
+  },
   run         = function(ctx, args)
     local project = resolve_project(args)
+    local tab_cfg = overrides.apply_tab_args(cfg, args)
     local w, err = rex.session.new_window{
       session_id   = ctx.session_id,
-      window_label = cfg.window_label,
-      layout       = layout.build(cfg, project),
+      window_label = tab_cfg.window_label,
+      layout       = layout.build(tab_cfg, project),
     }
     if err ~= nil then
       error(err, 0)
     end
 
-    local ids = layout.assign_block_ids(cfg, w.block_ids or {})
+    local ids = layout.assign_block_ids(tab_cfg, w.block_ids or {})
     local reset_shells = {}
-    for label, cmd in pairs(cfg.worker_commands or {}) do
+    for label, cmd in pairs(tab_cfg.worker_commands or {}) do
       local shell, serr = registry.worker_reset_shell(cmd)
       if serr ~= nil then
         error("worker_reset_shell " .. label .. ": " .. tostring(serr), 0)
       end
       reset_shells[label] = shell
     end
-    local default_reset = reset_shells.W1 or reset_shells[cfg.worker_labels and cfg.worker_labels[1]]
+    local default_reset = reset_shells.W1 or reset_shells[tab_cfg.worker_labels and tab_cfg.worker_labels[1]]
 
-    local reg_path, rerr = registry.write(cfg.registry_dir, w.window_id, {
+    local reg_path, rerr = registry.write(tab_cfg.registry_dir, w.window_id, {
       session_id          = ctx.session_id,
       project             = project,
       lead                = ids.lead,
       workers             = ids.workers,
-      worker_cwd          = cfg.worker_cwd,
-      lead_command        = cfg.lead_command,
-      worker_command      = cfg.worker_command,
-      worker_commands     = cfg.worker_commands,
+      worker_cwd          = tab_cfg.worker_cwd,
+      lead_command        = tab_cfg.lead_command,
+      worker_command      = tab_cfg.worker_command,
+      worker_commands     = tab_cfg.worker_commands,
       worker_reset_shell  = default_reset,
       worker_reset_shells = reset_shells,
     })

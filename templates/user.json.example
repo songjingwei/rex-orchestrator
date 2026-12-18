@@ -1,0 +1,15 @@
+{
+  "default_project": "~/Projects",
+  "lead": {
+    "binary": "claude",
+    "model": null,
+    "agent": null,
+    "extra_args": []
+  },
+  "workers": {
+    "binary": "oi",
+    "model": null,
+    "extra_args": ["--no-save"]
+  },
+  "workers_overrides": {}
+}

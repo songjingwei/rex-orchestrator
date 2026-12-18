@@ -1,49 +1,60 @@
 # Configuration — agents and models
 
-Edit `~/.config/rex/orchestrator/local.lua`, then `rex config reload`.
+**Easiest:** run the wizard (no Lua):
 
-Lead and workers can use **different programs** (Claude Code, oi, codex, …) and **different models**. Workers default together; optional `workers.W1` … `W4` overrides.
+```bash
+./bin/orchestrator-config.sh
+rex config reload
+```
 
-## Semantic fields (recommended)
+Config file: `~/.config/rex-orchestrator/user.json` (JSON, created on install).
 
-| Lead | Workers |
-|------|---------|
-| `lead_binary` | `worker_binary` |
-| `lead_model` | `worker_model` |
-| `lead_agent` (Claude) | — |
-| `lead_extra_args` | `worker_extra_args` |
-| `lead_harness` optional | `worker_harness` optional |
+## Three ways (pick one)
 
-Example:
+| Way | When |
+|-----|------|
+| **`orchestrator-config.sh`** | First setup; quick binary/model changes |
+| **`user.json`** | `orchestrator-config.sh edit` or your editor |
+| **`local.lua`** | Advanced overrides (still works; wins over JSON) |
+| **One-off tab** | Don’t save — pass args to `orchestrator_tab` |
 
-```lua
-return {
-  lead_binary = "claude",
-  lead_model = "sonnet",
-  worker_binary = "oi",
-  worker_model = "anthropic/claude-sonnet-4-6",
-  worker_extra_args = { "--no-save" },
+### One-off (this tab only)
+
+```bash
+rex do orchestrator_tab project=/path/to/repo \
+  lead_model=sonnet worker_model=anthropic/claude-sonnet-4-6
+```
+
+Optional: `lead_binary`, `lead_agent`, `worker_binary`.
+
+### CLI helpers
+
+```bash
+orchestrator-config.sh show
+orchestrator-config.sh set lead.model opus
+orchestrator-config.sh set workers.model anthropic/claude-sonnet-4-6
+```
+
+## user.json shape
+
+```json
+{
+  "default_project": "~/Desktop/My-Projects",
+  "lead": { "binary": "claude", "model": "sonnet" },
+  "workers": { "binary": "oi", "model": "anthropic/claude-sonnet-4-6", "extra_args": ["--no-save"] },
+  "workers_overrides": {
+    "W3": { "model": "openai/gpt-5-mini" }
+  }
 }
 ```
 
-## Full argv
+Merge order: **defaults → user.json → local.lua → commands.apply**.
 
-Non-empty `lead_command` / `worker_command` arrays are used as-is unless semantic fields force a rebuild (see `rex/orchestrator/commands.lua`).
+## Semantic fields (local.lua only)
 
-## Per-worker
-
-```lua
-workers = {
-  W2 = { model = "openai/gpt-5-mini" },
-  W3 = { command = { "oi", "--no-save", "-m", "google/gemini-pro-latest" } },
-},
-```
-
-Registry saves `worker_commands` and `worker_reset_shells` per label.
+See previous sections in git history or `templates/local.lua.example` for `lead_binary`, `workers.Wn`, etc.
 
 ## Model flags
 
 - **claude**: `--model`, `--agent`
-- **oi**: `-m provider/model`
-
-List oi models: `oi models`.
+- **oi**: `-m provider/model` (`oi models`)

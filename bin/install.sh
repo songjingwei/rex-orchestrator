@@ -31,6 +31,12 @@ done
 
 mkdir -p "$REX_CONFIG_DIR"
 mkdir -p "$HOME/.local/share/rex-orchestrator/registries"
+USER_CFG_DIR="$HOME/.config/rex-orchestrator"
+mkdir -p "$USER_CFG_DIR"
+if [[ ! -f "$USER_CFG_DIR/user.json" && -f "$ROOT/templates/user.json.example" ]]; then
+  cp "$ROOT/templates/user.json.example" "$USER_CFG_DIR/user.json"
+  echo "Created $USER_CFG_DIR/user.json — run ./bin/orchestrator-config.sh to customize"
+fi
 
 uninstall() {
   if [[ -L "$ORCH_DST" || -d "$ORCH_DST" ]]; then
