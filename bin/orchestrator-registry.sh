@@ -1,15 +1,68 @@
 #!/usr/bin/env bash
-# Print latest registry or one by window_id suffix.
+# Print latest registry, list registries, or one by window id / suffix.
 set -euo pipefail
 REG_DIR="${REGISTRY_DIR:-$HOME/.local/share/rex-orchestrator/registries}"
 
-if [[ ! -d "$REG_DIR" ]]; then
-  echo "No registries at $REG_DIR" >&2
-  exit 1
-fi
+safe_window_filename() {
+  # Match rex/orchestrator/registry.lua: gsub("[^%w%-_:]", "_")
+  printf '%s' "$1" | sed 's/[^[:alnum:]_:-]/_/g'
+}
+
+list_registries() {
+  if [[ ! -d "$REG_DIR" ]]; then
+    return 0
+  fi
+  shopt -s nullglob
+  local f updated window_id project
+  for f in "$REG_DIR"/*.json; do
+    updated=$(jq -r '.updated_at // 0' "$f")
+    window_id=$(jq -r '.window_id // ""' "$f")
+    project=$(jq -r '.project // ""' "$f")
+    echo "$updated $window_id $project $f"
+  done
+}
+
+print_latest() {
+  if [[ ! -d "$REG_DIR" ]]; then
+    echo "No registries at $REG_DIR" >&2
+    exit 1
+  fi
+  local latest
+  latest=$(ls -t "$REG_DIR"/*.json 2>/dev/null | head -1 || true)
+  if [[ -z "${latest:-}" ]]; then
+    echo "No registry files in $REG_DIR" >&2
+    exit 1
+  fi
+  cat "$latest"
+}
 
 if [[ $# -ge 1 ]]; then
-  match=$(ls "$REG_DIR"/*"$1"*.json 2>/dev/null | tail -1)
+  case "$1" in
+    --list)
+      list_registries
+      exit 0
+      ;;
+    --latest)
+      print_latest
+      exit 0
+      ;;
+  esac
+
+  if [[ "$1" == window:* ]]; then
+    if [[ ! -d "$REG_DIR" ]]; then
+      echo "No registries at $REG_DIR" >&2
+      exit 1
+    fi
+    exact="$REG_DIR/$(safe_window_filename "$1").json"
+    if [[ ! -f "$exact" ]]; then
+      echo "No registry file: $exact" >&2
+      exit 1
+    fi
+    cat "$exact"
+    exit 0
+  fi
+
+  match=$(ls "$REG_DIR"/*"$1"*.json 2>/dev/null | tail -1 || true)
   if [[ -z "${match:-}" ]]; then
     echo "No registry matching: $1" >&2
     exit 1
@@ -18,4 +71,4 @@ if [[ $# -ge 1 ]]; then
   exit 0
 fi
 
-ls -t "$REG_DIR"/*.json 2>/dev/null | head -1 | xargs cat
+print_latest

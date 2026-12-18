@@ -2,6 +2,8 @@ local cfg = require("orchestrator.config")
 local layout = require("orchestrator.layout")
 local registry = require("orchestrator.registry")
 
+require("orchestrator.actions_reset")
+
 local function resolve_project(args)
   if args and args.project and args.project ~= "" then
     return args.project
@@ -28,12 +30,20 @@ rex.action{
     end
 
     local ids = layout.assign_block_ids(cfg, w.block_ids or {})
+    local reset_shell, serr = registry.worker_reset_shell(cfg.worker_command)
+    if serr ~= nil then
+      error("worker_reset_shell: " .. tostring(serr), 0)
+    end
+
     local reg_path, rerr = registry.write(cfg.registry_dir, w.window_id, {
-      session_id = ctx.session_id,
-      project    = project,
-      lead       = ids.lead,
-      workers    = ids.workers,
-      worker_cwd = cfg.worker_cwd,
+      session_id         = ctx.session_id,
+      project            = project,
+      lead               = ids.lead,
+      workers            = ids.workers,
+      worker_cwd         = cfg.worker_cwd,
+      lead_command       = cfg.lead_command,
+      worker_command     = cfg.worker_command,
+      worker_reset_shell = reset_shell,
     })
     if rerr ~= nil then
       error("registry: " .. tostring(rerr), 0)

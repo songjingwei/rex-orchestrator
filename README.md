@@ -23,7 +23,7 @@ This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex co
 
 Configure binaries and ratios in `~/.config/rex/orchestrator/local.lua` (created from `templates/local.lua.example` on install). Defaults live in `defaults.lua`.
 
-See [docs/publishing.md](docs/publishing.md) for shipping your fork on GitHub.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for planned work and [docs/publishing.md](docs/publishing.md) for shipping your fork on GitHub.
 
 ## Install
 
