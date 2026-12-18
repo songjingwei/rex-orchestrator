@@ -18,10 +18,13 @@
 | M2-2 | `bin/orchestrator-dispatch.sh` + `bin/orchestrator-watch.sh` + `watch.lua` | done |
 | M2-3 | INSTALL.md — Cmd+T / 验证 actions: 2 | done |
 
-## Milestone 3 — Quality
+## Milestone 3 — Quality (done)
 
-- shellcheck in CI green on all bin scripts
-- Unit test for layout block_id order (Lua or doc test)
+| ID | Item | Status |
+|----|------|--------|
+| M3-1 | shellcheck green + `.shellcheckrc` | done |
+| M3-2 | `tests/test_block_order.py` + `tests/block_order_test.lua` + `docs/layout-block-order.md` | done |
+| M3-3 | `bin/orchestrator-selftest.sh` | done |
 
 ## Acceptance (lead)
 

@@ -1,0 +1,2 @@
+# Registry filenames use safe window IDs; we intentionally sort a handful of JSON with ls -t.
+disable=SC2012

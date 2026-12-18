@@ -19,4 +19,4 @@ if [[ -n "$SESSION" ]]; then
 fi
 ARGS+=(--all --for "$DURATION")
 
-exec rex do "$WATCH" "${ARGS[@]}"
+exec command rex 'do' "$WATCH" "${ARGS[@]}"

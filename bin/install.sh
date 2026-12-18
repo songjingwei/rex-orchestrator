@@ -7,7 +7,6 @@ ORCH_SRC="$ROOT/rex/orchestrator"
 ORCH_DST="$REX_CONFIG_DIR/orchestrator"
 INIT="$REX_CONFIG_DIR/init.lua"
 MARKER_BEGIN="=== rex-orchestrator (BEGIN) ==="
-MARKER_END="=== rex-orchestrator (END) ==="
 MODE="symlink"
 
 usage() {

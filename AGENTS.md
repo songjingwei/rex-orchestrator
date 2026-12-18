@@ -12,5 +12,6 @@ This repo is **infrastructure**, not an application to build.
 ## When editing
 
 - Run `rex config check` after Lua changes (on a host with Rex).
-- Keep `assign_block_ids` in sync with `layout.lua` traversal order.
+- Run `./bin/orchestrator-selftest.sh` before pushing.
+- Keep `assign_block_ids` in sync with `layout.lua` traversal order (`docs/layout-block-order.md`).
 - Do not break the install marker in `rex/init-snippet.lua` without updating `install.sh`.

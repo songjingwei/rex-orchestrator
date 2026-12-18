@@ -51,6 +51,17 @@ function M.build(cfg, project)
 end
 
 -- block_ids from new_window: lead first, then workers in label order (W1..Wn).
+-- See docs/layout-block-order.md and tests/block_order_test.lua.
+function M.expected_block_labels(cfg)
+  local labels = cfg.worker_labels or {}
+  local n = math.min(cfg.worker_count or 4, #labels)
+  local order = { "lead" }
+  for i = 1, n do
+    order[#order + 1] = labels[i]
+  end
+  return order
+end
+
 function M.assign_block_ids(cfg, block_ids)
   local labels = cfg.worker_labels
   local n = math.min(cfg.worker_count or 4, #labels)

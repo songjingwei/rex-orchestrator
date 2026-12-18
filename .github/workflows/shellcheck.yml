@@ -12,3 +12,5 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
           shellcheck bin/*.sh
+      - name: Layout block order (Python mirror)
+        run: python3 tests/test_block_order.py

@@ -9,6 +9,11 @@
 - `orchestrator-watch.sh` / `rex/orchestrator/watch.lua` — poll panes for `DONE`, notify lead.
 - INSTALL.md — Rex for Mac **Cmd+T** binding steps expanded.
 
+### Milestone 3
+
+- CI: shellcheck all `bin/*.sh`; `tests/test_block_order.py` layout order mirror.
+- `docs/layout-block-order.md`, `layout.expected_block_labels`, Lua test `tests/block_order_test.lua`.
+- `bin/orchestrator-selftest.sh` local gate (rex optional).
 ### Milestone 1
 
 - **M1-1** Registry stores `lead_command`, `worker_command`, and `worker_reset_shell` when `orchestrator_tab` creates a tab.
