@@ -65,9 +65,15 @@ rex.action{
       error("unknown worker: " .. worker, 0)
     end
 
-    local shell_line = reg.worker_reset_shell
+    local shells = reg.worker_reset_shells
+    local shell_line = type(shells) == "table" and shells[worker] or nil
     if shell_line == nil or shell_line == "" then
-      local built, berr = registry.worker_reset_shell(reg.worker_command)
+      shell_line = reg.worker_reset_shell
+    end
+    if shell_line == nil or shell_line == "" then
+      local cmds = reg.worker_commands
+      local cmd = type(cmds) == "table" and cmds[worker] or reg.worker_command
+      local built, berr = registry.worker_reset_shell(cmd)
       if berr ~= nil then
         error("worker_reset_shell: " .. tostring(berr), 0)
       end

@@ -1,12 +1,15 @@
+local commands = require("orchestrator.commands")
 local M = {}
 
 local function worker_block(cfg, label, cwd)
+  local cmd = cfg.worker_commands and cfg.worker_commands[label]
+    or commands.resolve_worker_command(cfg, label)
   return rex.layout.block{
     label   = label,
     flavor  = cfg.terminal_flavor,
     options = {
       cwd     = cwd,
-      command = cfg.worker_command,
+      command = cmd,
       exit    = cfg.terminal_exit,
     },
   }
@@ -42,7 +45,7 @@ function M.build(cfg, project)
       flavor  = cfg.terminal_flavor,
       options = {
         cwd     = project,
-        command = cfg.lead_command,
+        command = cfg.lead_command or commands.resolve_lead_command(cfg),
         exit    = cfg.terminal_exit,
       },
     },

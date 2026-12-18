@@ -5,4 +5,5 @@ if ok and type(override) == "table" then
     cfg[k] = v
   end
 end
+require("orchestrator.commands").apply(cfg)
 return cfg

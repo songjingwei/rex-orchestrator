@@ -1,12 +1,24 @@
--- Machine-local overrides (gitignored on your machine if you copy outside the repo).
--- Installed as ~/.config/rex/orchestrator/local.lua
+-- Installed as ~/.config/rex/orchestrator/local.lua (not committed)
 
 return {
   default_project = os.getenv("HOME") .. "/Desktop/My-Projects",
-  lead_command = { "claude" },
-  worker_command = { "oi", "--no-save" },
-  -- worker_cwd = {
-  --   W1 = "/path/to/repo-w1",
-  --   W2 = "/path/to/repo-w2",
+
+  -- Lead: planning / review (pick binary + model, or lead_command = { ... })
+  lead_binary = "claude",
+  lead_model = nil,           -- e.g. "sonnet", "opus"
+  lead_agent = nil,           -- Claude Code sub-agent name
+  lead_extra_args = {},
+
+  -- Workers: default for W1–W4
+  worker_binary = "oi",
+  worker_model = nil,         -- e.g. "anthropic/claude-sonnet-4-6"
+  worker_extra_args = { "--no-save" },
+
+  -- Optional per-pane overrides
+  -- workers = {
+  --   W1 = { model = "anthropic/claude-sonnet-4-6" },
+  --   W3 = { command = { "oi", "--no-save", "-m", "openai/gpt-5-mini" } },
   -- },
+
+  -- worker_cwd = { W1 = "/path/to/repo-w1", ... },
 }

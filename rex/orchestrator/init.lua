@@ -14,7 +14,7 @@ end
 rex.action{
   name        = "orchestrator_tab",
   title       = "New Orchestrator Tab (1 lead + workers)",
-  description = "Open a tab with Claude Code on the left and oi workers on the right.",
+  description = "Open a tab with configured lead and worker agents (see local.lua).",
   category    = "Orchestrator",
   keywords    = "agent claude oi layout tab",
   args        = { project = "string?" },
@@ -30,20 +30,27 @@ rex.action{
     end
 
     local ids = layout.assign_block_ids(cfg, w.block_ids or {})
-    local reset_shell, serr = registry.worker_reset_shell(cfg.worker_command)
-    if serr ~= nil then
-      error("worker_reset_shell: " .. tostring(serr), 0)
+    local reset_shells = {}
+    for label, cmd in pairs(cfg.worker_commands or {}) do
+      local shell, serr = registry.worker_reset_shell(cmd)
+      if serr ~= nil then
+        error("worker_reset_shell " .. label .. ": " .. tostring(serr), 0)
+      end
+      reset_shells[label] = shell
     end
+    local default_reset = reset_shells.W1 or reset_shells[cfg.worker_labels and cfg.worker_labels[1]]
 
     local reg_path, rerr = registry.write(cfg.registry_dir, w.window_id, {
-      session_id         = ctx.session_id,
-      project            = project,
-      lead               = ids.lead,
-      workers            = ids.workers,
-      worker_cwd         = cfg.worker_cwd,
-      lead_command       = cfg.lead_command,
-      worker_command     = cfg.worker_command,
-      worker_reset_shell = reset_shell,
+      session_id          = ctx.session_id,
+      project             = project,
+      lead                = ids.lead,
+      workers             = ids.workers,
+      worker_cwd          = cfg.worker_cwd,
+      lead_command        = cfg.lead_command,
+      worker_command      = cfg.worker_command,
+      worker_commands     = cfg.worker_commands,
+      worker_reset_shell  = default_reset,
+      worker_reset_shells = reset_shells,
     })
     if rerr ~= nil then
       error("registry: " .. tostring(rerr), 0)

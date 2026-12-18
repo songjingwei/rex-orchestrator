@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Agents and models
+
+- `lead_*` / `worker_*` semantic config; `workers.Wn` per-pane overrides (`commands.lua`).
+- Registry: `worker_commands`, `worker_reset_shells`; accept/reset use per worker.
+- [docs/configuration.md](docs/configuration.md).
+
 ### Milestone 2
 
 - `orchestrator-new-task.sh` — scaffold `tasks/Wn.md` from `templates/task.md.stub`.

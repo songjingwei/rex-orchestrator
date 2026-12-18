@@ -50,7 +50,9 @@ BLOCK=$(echo "$REG" | jq -r --arg w "$WORKER" '.workers[$w] // empty')
 PROJECT=$(echo "$REG" | jq -r '.project')
 WT=$(echo "$REG" | jq -r --arg w "$WORKER" '.worker_cwd[$w] // empty')
 CWD="${WT:-$PROJECT}"
-RESET_SHELL=$(echo "$REG" | jq -r '.worker_reset_shell // "exec oi --no-save"')
+RESET_SHELL=$(echo "$REG" | jq -r --arg w "$WORKER" '
+  .worker_reset_shells[$w] // .worker_reset_shell // "exec oi --no-save"
+')
 
 if [[ -z "$BLOCK" || "$BLOCK" == "null" ]]; then
   echo "No block for $WORKER in registry" >&2
