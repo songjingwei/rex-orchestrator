@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Milestone 2
+
+- `orchestrator-new-task.sh` — scaffold `tasks/Wn.md` from `templates/task.md.stub`.
+- `orchestrator-dispatch.sh` — `rex send` default task prompt to a worker block.
+- `orchestrator-watch.sh` / `rex/orchestrator/watch.lua` — poll panes for `DONE`, notify lead.
+- INSTALL.md — Rex for Mac **Cmd+T** binding steps expanded.
+
+### Milestone 1
+
 - **M1-1** Registry stores `lead_command`, `worker_command`, and `worker_reset_shell` when `orchestrator_tab` creates a tab.
 - **M1-2** `orchestrator-accept.sh` uses registry commands and supports `--no-reset`.
 - **M1-3** `orchestrator-registry.sh` supports `--list` and explicit window id lookup.

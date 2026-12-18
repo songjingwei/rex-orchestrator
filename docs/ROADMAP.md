@@ -10,17 +10,18 @@
 | M1-4 | Rex action `orchestrator_reset_worker` (worker label arg) | W2 | done |
 | M1-5 | `CHANGELOG.md` + README link to ROADMAP | lead | done |
 
-## Milestone 2 — Lead ergonomics
+## Milestone 2 — Lead ergonomics (done)
 
-- `tasks/` template generator in `bin/orchestrator-new-task.sh Wn title`
-- Optional `rex.on` watch script for worker DONE lines
-- Mac `cmd+t` install note validated in INSTALL.md
+| ID | Item | Status |
+|----|------|--------|
+| M2-1 | `bin/orchestrator-new-task.sh Wn "title"` | done |
+| M2-2 | `bin/orchestrator-dispatch.sh` + `bin/orchestrator-watch.sh` + `watch.lua` | done |
+| M2-3 | INSTALL.md — Cmd+T / 验证 actions: 2 | done |
 
 ## Milestone 3 — Quality
 
 - shellcheck in CI green on all bin scripts
 - Unit test for layout block_id order (Lua or doc test)
-- `orchestrator_accept` shell reads `worker_reset_cmd` from registry
 
 ## Acceptance (lead)
 

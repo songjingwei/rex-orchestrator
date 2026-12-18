@@ -11,3 +11,5 @@ Read `templates/CLAUDE-lead.md` from the rex-orchestrator repo (or project copy)
 4. Accept: `bin/orchestrator-accept.sh Wn "message"`
 
 Install skill: symlink this folder to `~/.agents/skills/rex-orchestrator-lead/`.
+
+M2 helpers: `orchestrator-new-task.sh`, `orchestrator-dispatch.sh`, `orchestrator-watch.sh`.

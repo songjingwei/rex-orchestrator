@@ -74,12 +74,31 @@ export PATH="$PATH:$HOME/src/rex-orchestrator/bin"   # 写入 ~/.zshrc
 
 ### Rex for Mac：用 Cmd+T 打开编排布局
 
-在命令面板搜索 **Keyboard Shortcuts**，把 **New Tab** 绑到 action `orchestrator_tab`（或继续用 `Ctrl+b` `c`）。
+默认 **Cmd+T** 是空标签（`client.tab.new`）。若要「新开标签 = 1 Lead + 4 Worker」：
+
+1. 打开 Rex 命令面板（`Cmd+Shift+P`），搜索 **Keyboard Shortcuts**。
+2. 找到 **New Tab**（`client.tab.new`），删掉或改掉原有 `cmd+t` 绑定。
+3. 在同一界面为自定义 action 绑定快捷键：
+   - 动作名：`orchestrator_tab`（需已 `rex config reload`）
+   - 或在命令面板运行一次 **New Orchestrator Tab (1 lead + workers)**，再绑键。
+
+也可不改 Cmd+T，继续用本仓库绑定的 **`Ctrl+b` 然后 `c`**（见 `rex/init-snippet.lua`）。
+
+### 后台监听 Worker 写出 DONE
+
+在单独终端或 Lead 所在 session 运行（会持续到 `--for` 超时或 Ctrl+C）：
+
+```bash
+./bin/orchestrator-watch.sh
+# 或指定 session：ORCHESTRATOR_WATCH_SESSION='session:...' ./bin/orchestrator-watch.sh
+```
+
+Worker 输出里出现 `DONE` 时，会向 **Lead** 窗格发送一行提示。
 
 ## 验证安装
 
 ```bash
-rex config check          # 应显示 actions: 1，无 error
+rex config check          # 应显示 actions: 2，无 error
 rex do orchestrator_tab project=$HOME   # 应返回 window_id、registry 路径
 ```
 

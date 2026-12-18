@@ -11,7 +11,7 @@ This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex co
 | `rex/orchestrator/*.lua` | Rex actions: new 1+4 tab, worker reset, registry of pane IDs |
 | `templates/CLAUDE-lead.md` | Paste into project `CLAUDE.md` for the lead agent |
 | `templates/AGENTS-worker.md` | Worker rules for `tasks/Wn.md` |
-| `bin/orchestrator-*` | Git worktrees, reset worker via `rex` CLI |
+| `bin/orchestrator-*` | New task, dispatch, watch, worktrees, accept |
 | `skills/rex-orchestrator-lead/` | Optional Cursor/Codex-style skill for the lead |
 
 ## Requirements
@@ -48,9 +48,10 @@ By default the installer **symlinks** this repo’s `rex/orchestrator` into `~/.
 
 1. Open a project session in Rex, run **New Orchestrator Tab**.
 2. Registry file is written under `~/.local/share/rex-orchestrator/registries/<window_id>.json` with `lead` + `W1`–`W4` block IDs.
-3. (Recommended) Create four git worktrees: `./bin/orchestrator-worktrees.sh /path/to/repo` and set paths in config or env.
-4. Lead reads `templates/CLAUDE-lead.md`, writes `tasks/W1.md` … `tasks/W4.md`, dispatches with `rex send` (see skill / template).
-5. After review: `./bin/orchestrator-accept.sh W2 "feat: ..."` → commit in that worktree, reset worker pane (`oi --no-save` by default).
+3. (Recommended) Create four git worktrees: `./bin/orchestrator-worktrees.sh /path/to/repo` and set paths in `local.lua`.
+4. Lead: `orchestrator-new-task.sh Wn "title"` then `orchestrator-dispatch.sh Wn` (see `templates/CLAUDE-lead.md`).
+5. Optional: `./bin/orchestrator-watch.sh` in another pane for DONE notifications.
+6. After review: `./bin/orchestrator-accept.sh W2 "feat: ..."`.
 
 ## Configuration
 

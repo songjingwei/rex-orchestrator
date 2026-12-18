@@ -1,0 +1,33 @@
+# {{WORKER}} — {{TITLE}}
+
+**Repo:** `{{PROJECT}}`  
+**Created:** {{DATE}}
+
+## Goal
+
+{{TITLE}}
+
+## Tasks
+
+1. 
+2. 
+
+## Files (expected touch)
+
+- 
+
+## Acceptance criteria
+
+- [ ] 
+- [ ] 
+
+## Do not
+
+- Commit unless the task says so (lead runs `orchestrator-accept.sh`).
+- Change files outside scope.
+
+## Done when
+
+- Criteria above met; tests/build pass as relevant.
+
+End with: **DONE** and list files changed.

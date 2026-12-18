@@ -4,43 +4,51 @@ You are the **lead** in a Rex orchestrator tab: four workers (W1–W4) run in se
 
 ## Registry
 
-Latest pane IDs:
-
 ```bash
-/path/to/rex-orchestrator/bin/orchestrator-registry.sh
+bin/orchestrator-registry.sh          # latest tab
+bin/orchestrator-registry.sh --list   # all tabs
 ```
 
-Fields: `lead`, `workers.W1` … `W4`, `project`, `worker_cwd`.
+Fields: `lead`, `workers.W1`…`W4`, `project`, `worker_cwd`.
 
-## Assign work
-
-1. Write self-contained tasks under `tasks/W1.md` … `tasks/W4.md` (goal, files, acceptance criteria).
-2. Send to a worker pane (replace `BLOCK` from registry):
+## Assign work (M2)
 
 ```bash
-rex send -b 'BLOCK' "Read tasks/W2.md and implement. When done, say DONE and list files changed."
-rex send-key -b 'BLOCK' enter
+# 1. Scaffold task file in the project
+cd "$PROJECT"
+bin/orchestrator-new-task.sh W2 "Short task title"
+
+# 2. Send to worker pane
+bin/orchestrator-dispatch.sh W2
+# or custom message:
+bin/orchestrator-dispatch.sh W2 "Read tasks/W2.md only; do not commit."
 ```
 
-3. Inspect output:
+Manual alternative:
+
+```bash
+rex send -b 'BLOCK' "..." && rex send-key -b 'BLOCK' enter
+```
+
+## Monitor workers
 
 ```bash
 rex capture -b 'BLOCK' --trim --unwrap | tail -80
+# optional background:
+bin/orchestrator-watch.sh
 ```
 
 ## Review and accept
 
-- Review diff in that worker's git worktree (or `project` if no worktree).
-- When satisfied:
-
 ```bash
-/path/to/rex-orchestrator/bin/orchestrator-accept.sh W2 "feat(scope): description"
+git -C "$WORKTREE" diff
+bin/orchestrator-accept.sh W2 "feat(scope): description"
+# commit only: add --no-reset
+rex do orchestrator_reset_worker worker=W2
 ```
-
-This commits in the worktree and resets that worker's `oi` context.
 
 ## Rules
 
 - One task per worker at a time.
-- Do not implement worker tasks in the lead pane unless the user asks.
-- Prefer git worktrees so four workers do not share one working tree.
+- Do not implement worker tasks in the lead pane unless asked.
+- Prefer git worktrees (`bin/orchestrator-worktrees.sh`).
