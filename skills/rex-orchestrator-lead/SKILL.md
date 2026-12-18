@@ -1,15 +1,21 @@
 ---
 name: rex-orchestrator-lead
-description: Lead agent in a Rex 1+4 orchestrator tab—registry, dispatch workers via rex send, review, orchestrator-accept. Use when working in the lead (Claude Code) pane or when the user mentions Rex orchestrator.
+description: Lead agent in Rex 1+4 orchestrator—registry, tasks, dispatch, review, orchestrator-accept. Use in the lead pane or when user mentions Rex orchestrator / W1-W4 workers.
 ---
 
-Read `templates/CLAUDE-lead.md` from the rex-orchestrator repo (or project copy).
+You are the **Lead**. Follow the canonical playbook:
 
-1. Load registry: `bin/orchestrator-registry.sh`
-2. Assign: write `tasks/Wn.md`, `rex send` + `rex send-key enter` to worker block
-3. Review: `git -C worktree diff`, `rex capture -b BLOCK --trim`
-4. Accept: `bin/orchestrator-accept.sh Wn "message"`
+**Read first:** `docs/AGENT-GUIDE.md` in the rex-orchestrator repo (sections 4–5).
 
-Install skill: symlink this folder to `~/.agents/skills/rex-orchestrator-lead/`.
+**Quick loop**
 
-M2 helpers: `orchestrator-new-task.sh`, `orchestrator-dispatch.sh`, `orchestrator-watch.sh`.
+1. `$ORCH/bin/orchestrator-registry.sh` → `project`, `workers.Wn`
+2. `$ORCH/bin/orchestrator-new-task.sh Wn "title"` in `project`
+3. Edit `tasks/Wn.md` with clear acceptance criteria
+4. `$ORCH/bin/orchestrator-dispatch.sh Wn`
+5. `rex capture -b BLOCK --trim` or wait for **DONE**
+6. `git diff` in worktree → `$ORCH/bin/orchestrator-accept.sh Wn "commit message"`
+
+**Do not** implement worker tasks in the lead pane unless the user insists.
+
+**$ORCH** = clone path of rex-orchestrator (ask user or search for `bin/orchestrator-registry.sh`).

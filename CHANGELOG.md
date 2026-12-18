@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Agent 文档
+
+- [docs/AGENT-GUIDE.md](docs/AGENT-GUIDE.md) — Lead / Worker / 安装 Agent 教程
+- `skills/rex-orchestrator-worker`; Lead skill 指向 AGENT-GUIDE
+
 ### Agents and models
 
 - `lead_*` / `worker_*` semantic config; `workers.Wn` per-pane overrides (`commands.lua`).

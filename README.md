@@ -10,9 +10,11 @@ This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex co
 |-------|------|
 | `rex/orchestrator/*.lua` | Rex actions: new 1+4 tab, worker reset, registry of pane IDs |
 | `templates/CLAUDE-lead.md` | Paste into project `CLAUDE.md` for the lead agent |
-| `templates/AGENTS-worker.md` | Worker rules for `tasks/Wn.md` |
+| `templates/AGENTS-worker.md` | Worker 短约定（详见 AGENT-GUIDE） |
 | `bin/orchestrator-*` | New task, dispatch, watch, worktrees, accept |
-| `skills/rex-orchestrator-lead/` | Optional Cursor/Codex-style skill for the lead |
+| `skills/rex-orchestrator-lead/` | Lead Agent Skill（链到 `~/.agents/skills/`） |
+| `skills/rex-orchestrator-worker/` | Worker Agent Skill |
+| **[docs/AGENT-GUIDE.md](docs/AGENT-GUIDE.md)** | **面向 Agent 的完整教程（推荐首选）** |
 
 ## Requirements
 

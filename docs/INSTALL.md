@@ -67,10 +67,11 @@ export PATH="$PATH:$HOME/src/rex-orchestrator/bin"   # 写入 ~/.zshrc
 
 ### Lead 的 Claude / Skill
 
-- 把 `templates/CLAUDE-lead.md` 内容合并进项目的 `CLAUDE.md`，或
-- 链接 skill：
+- **Agent 教程（Lead / Worker 都看）：** [docs/AGENT-GUIDE.md](AGENT-GUIDE.md)
+- 把 `templates/CLAUDE-lead.md` 内容合并进项目的 `CLAUDE.md`，或链 Skill：
   ```bash
-  ln -s "$PWD/skills/rex-orchestrator-lead" ~/.agents/skills/rex-orchestrator-lead
+  ln -sf "$PWD/skills/rex-orchestrator-lead" ~/.agents/skills/rex-orchestrator-lead
+  ln -sf "$PWD/skills/rex-orchestrator-worker" ~/.agents/skills/rex-orchestrator-worker
   ```
 
 ### Rex for Mac：用 Cmd+T 打开编排布局
