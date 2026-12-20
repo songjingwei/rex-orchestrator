@@ -12,16 +12,25 @@ return {
   lead_harness = nil,
   lead_extra_args = { "--dangerously-skip-permissions" },
   lead_command = nil,
+  -- Appended to the Lead Claude Code system prompt so it knows its orchestrator role.
+  lead_append_system_prompt = table.concat({
+    "You are the Lead in a Rex 1+4 orchestrator tab: your pane is Lead and the worker panes W1-W4 are to your right.",
+    "Follow the rex-orchestrator-lead skill; if it is not loaded, locate the rex-orchestrator repo (it contains",
+    "bin/orchestrator-registry.sh) and read docs/AGENT-GUIDE.md sections 4-5.",
+    "For every user request: plan, split into tasks/Wn.md, dispatch to workers with",
+    "bin/orchestrator-dispatch.sh Wn, review their diffs, and commit with bin/orchestrator-accept.sh Wn.",
+    "Do not implement worker tasks in this pane unless the user insists.",
+  }, " "),
 
   -- Workers (implementation). Default for all panes; per-label overrides in workers.Wn.
-  worker_binary = "oi",
+  worker_binary = "pi",
   worker_model = nil,
   worker_agent = nil,
   worker_harness = nil,
-  worker_extra_args = { "--no-save", "--yolo" },
+  worker_extra_args = { "--no-session", "--approve" },
   worker_command = nil,
 
-  -- Optional per-worker overrides: workers.W1 = { model = "...", binary = "oi", command = { ... } }
+  -- Optional per-worker overrides: workers.W1 = { model = "...", binary = "pi", command = { ... } }
   workers = {},
 
   window_label = "Orchestrator",

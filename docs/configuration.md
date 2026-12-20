@@ -41,7 +41,7 @@ orchestrator-config.sh set workers.model anthropic/claude-sonnet-4-6
 {
   "default_project": "~/Desktop/My-Projects",
   "lead": { "binary": "claude", "model": "sonnet" },
-  "workers": { "binary": "oi", "model": "anthropic/claude-sonnet-4-6", "extra_args": ["--no-save"] },
+  "workers": { "binary": "pi", "model": "anthropic/claude-sonnet-4-6", "extra_args": ["--no-session", "--approve"] },
   "workers_overrides": {
     "W3": { "model": "openai/gpt-5-mini" }
   }
@@ -56,7 +56,8 @@ See previous sections in git history or `templates/local.lua.example` for `lead_
 
 ## Model flags
 
-- **claude**: `--model`, `--agent`; default yolo: `--dangerously-skip-permissions` (in `extra_args`)
-- **oi**: `-m provider/model`; default yolo: `--yolo` (with `--no-save` in defaults)
+- **claude**: `--model`, `--agent`; default yolo: `--dangerously-skip-permissions` (in `extra_args`). Lead 还会通过 `lead_append_system_prompt` 追加 `--append-system-prompt`，告诉 Claude Code 自己是编排器 Lead。
+- **pi**: `--model provider/model`; default: `--no-session` `--approve`（pi 默认不逐条询问工具权限）
+- **oi**: `-m provider/model`; yolo 参数为 `--yolo`（配合 `--no-save`），如需改回：`"binary": "oi", "extra_args": ["--no-save", "--yolo"]`
 
 To disable: remove those entries from `user.json` `extra_args` or `local.lua` `lead_extra_args` / `worker_extra_args`, then `rex config reload`.

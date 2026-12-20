@@ -10,7 +10,7 @@ Rex 没有「插件商店」。安装方式：**克隆本仓库 → 运行安装
 |------|------|
 | [Rex](https://www.superlogical.com/rex/) | 终端多窗格；本机需能运行 `rex` 且 server 已启动 |
 | `claude` | 左侧 Lead 窗格（Claude Code） |
-| `oi` | 右侧 4 个 Worker 窗格（可改 `local.lua`） |
+| `pi` | 右侧 4 个 Worker 窗格（可改 `local.lua` / `user.json`；也兼容 `oi`） |
 | `jq` | `orchestrator-registry.sh` / accept 脚本 |
 | `git` | 可选：worktree 脚本 |
 
@@ -106,7 +106,7 @@ rex config check          # 应显示 actions: 2，无 error
 rex do orchestrator_tab project=$HOME   # 应返回 window_id、registry 路径
 ```
 
-在 Rex 里按 `Ctrl+b` 再按 `c`，应出现左侧 Claude、右侧 4 个 oi 的标签页。
+在 Rex 里按 `Ctrl+b` 再按 `c`，应出现左侧 Claude、右侧 4 个 pi 的标签页。
 
 ## 卸载
 

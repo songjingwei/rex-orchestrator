@@ -14,9 +14,9 @@ local function append_args(argv, extra)
   end
 end
 
--- harness: "claude" | "oi" | nil (infer from binary name)
+-- harness: "claude" | "oi" | "pi" | nil (infer from binary name)
 function M.infer_harness(binary, harness)
-  if harness == "claude" or harness == "oi" then
+  if harness == "claude" or harness == "oi" or harness == "pi" then
     return harness
   end
   if type(binary) ~= "string" then
@@ -28,6 +28,9 @@ function M.infer_harness(binary, harness)
   end
   if base == "oi" then
     return "oi"
+  end
+  if base == "pi" then
+    return "pi"
   end
   return "generic"
 end
@@ -59,6 +62,11 @@ function M.build_argv(opts)
     argv[#argv + 1] = opts.agent
   end
 
+  if opts.append_system_prompt and opts.append_system_prompt ~= "" and harness == "claude" then
+    argv[#argv + 1] = "--append-system-prompt"
+    argv[#argv + 1] = opts.append_system_prompt
+  end
+
   append_args(argv, opts.extra_args)
   return argv
 end
@@ -72,6 +80,7 @@ local function role_defaults(cfg, role)
     harness    = cfg[prefix .. "harness"],
     extra_args = cfg[prefix .. "extra_args"],
     command    = cfg[prefix .. "command"],
+    append_system_prompt = cfg[prefix .. "append_system_prompt"],
   }
 end
 

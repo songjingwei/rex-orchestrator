@@ -10,14 +10,14 @@ return {
   lead_extra_args = { "--dangerously-skip-permissions" },
 
   -- Workers: default for W1–W4
-  worker_binary = "oi",
+  worker_binary = "pi",
   worker_model = nil,         -- e.g. "anthropic/claude-sonnet-4-6"
-  worker_extra_args = { "--no-save", "--yolo" },
+  worker_extra_args = { "--no-session", "--approve" },
 
   -- Optional per-pane overrides
   -- workers = {
   --   W1 = { model = "anthropic/claude-sonnet-4-6" },
-  --   W3 = { command = { "oi", "--no-save", "-m", "openai/gpt-5-mini" } },
+  --   W3 = { command = { "oi", "--no-save", "--yolo", "-m", "openai/gpt-5-mini" } },
   -- },
 
   -- worker_cwd = { W1 = "/path/to/repo-w1", ... },

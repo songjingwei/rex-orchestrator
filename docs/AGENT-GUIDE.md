@@ -30,7 +30,9 @@ Rex Orchestrator 不是 Rex 商店插件，而是：`~/.config/rex/orchestrator/
 | 角色 | 默认 binary | 默认「yolo」参数 |
 |------|-------------|------------------|
 | Lead | `claude` | `--dangerously-skip-permissions` |
-| Worker | `oi` | `--no-save` `--yolo` |
+| Worker | `pi` | `--no-session` `--approve` |
+
+> Worker 默认已从 `oi` 改为 `pi`（pi 默认不逐条询问工具权限，`--approve` 信任项目本地资源，`--no-session` 不保存会话）。仍可在 `user.json` / `local.lua` 里改回 `oi`（`--no-save --yolo`）。
 
 ---
 
@@ -149,7 +151,7 @@ git -C "$CWD" diff
 
 ```bash
 $ORCH/bin/orchestrator-accept.sh W2 "feat(scope): 人类可读的 commit message"
-# 只提交、不重启 oi：
+# 只提交、不重启 worker：
 $ORCH/bin/orchestrator-accept.sh W2 "feat: ..." --no-reset
 # 仅重置窗格：
 rex do orchestrator_reset_worker worker=W2
@@ -239,7 +241,7 @@ ln -sf "$PWD/skills/rex-orchestrator-worker" ~/.agents/skills/rex-orchestrator-w
 | `no action orchestrator_tab` | `rex config reload`；`grep orchestrator ~/.config/rex/init.lua` |
 | `dispatch` / `accept` exit 2 | 是否先开过 orchestrator tab；`orchestrator-registry.sh` 是否有 workers |
 | 点 + 是空 shell | 正常；改用 `Ctrl+b c` 或 `rex do orchestrator_tab` |
-| Worker 没 yolo | `user.json` 的 `extra_args` 是否含 `--yolo` / `--dangerously-skip-permissions` |
+| Worker 没 yolo | `user.json` 的 `extra_args` 是否含 `--approve`（pi）/ `--yolo`（oi）；Lead 是否含 `--dangerously-skip-permissions` |
 | 四 worker 互相覆盖文件 | 未用 worktree；派活前拆任务或建 worktree |
 
 ---

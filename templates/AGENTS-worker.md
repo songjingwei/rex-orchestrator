@@ -1,4 +1,4 @@
-# Worker agent (oi / Claude in W1–W4)
+# Worker agent (pi / oi / Claude in W1–W4)
 
 Full playbook: **rex-orchestrator `docs/AGENT-GUIDE.md` section 6**.
 

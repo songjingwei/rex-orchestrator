@@ -7,9 +7,9 @@
     "extra_args": ["--dangerously-skip-permissions"]
   },
   "workers": {
-    "binary": "oi",
+    "binary": "pi",
     "model": null,
-    "extra_args": ["--no-save", "--yolo"]
+    "extra_args": ["--no-session", "--approve"]
   },
   "workers_overrides": {}
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit in a worker worktree and optionally reset its oi pane.
+# Commit in a worker worktree and optionally reset its worker pane.
 set -euo pipefail
 
 NO_RESET=false
@@ -51,7 +51,7 @@ PROJECT=$(echo "$REG" | jq -r '.project')
 WT=$(echo "$REG" | jq -r --arg w "$WORKER" '.worker_cwd[$w] // empty')
 CWD="${WT:-$PROJECT}"
 RESET_SHELL=$(echo "$REG" | jq -r --arg w "$WORKER" '
-  .worker_reset_shells[$w] // .worker_reset_shell // "exec oi --no-save"
+  .worker_reset_shells[$w] // .worker_reset_shell // "exec pi --no-session --approve"
 ')
 
 if [[ -z "$BLOCK" || "$BLOCK" == "null" ]]; then

@@ -44,7 +44,7 @@ interactive() {
   local cur_lb cur_lm cur_wb cur_wm
   cur_lb=$(jq -r '.lead.binary // "claude"' "$CONFIG_FILE")
   cur_lm=$(jq -r '.lead.model // empty' "$CONFIG_FILE")
-  cur_wb=$(jq -r '.workers.binary // "oi"' "$CONFIG_FILE")
+  cur_wb=$(jq -r '.workers.binary // "pi"' "$CONFIG_FILE")
   cur_wm=$(jq -r '.workers.model // empty' "$CONFIG_FILE")
 
   echo "=== Rex Orchestrator setup ==="

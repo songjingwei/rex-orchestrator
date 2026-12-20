@@ -8,7 +8,7 @@ return {
   lead_ratio = 0.32,
 
   lead_command = { "claude" },
-  worker_command = { "oi", "--no-save" },
+  worker_command = { "pi", "--no-session", "--approve" },
 
   window_label = "Orchestrator",
   lead_label = "Lead",

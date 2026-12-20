@@ -1,6 +1,6 @@
 # Platforms (Windows, Linux, macOS)
 
-Rex Orchestrator targets **any OS where Rex server runs** and where you use **claude** / **oi** (or your chosen binaries) in panes.
+Rex Orchestrator targets **any OS where Rex server runs** and where you use **claude** / **pi** (or your chosen binaries, e.g. `oi`) in panes.
 
 ## Supported systems
 
@@ -47,13 +47,13 @@ If symlink fails, enable **Developer Mode** (Settings → For developers) or use
 - `rex` CLI on PATH (Rex install)
 - `jq` — for `bin/orchestrator-*.sh` (Git for Windows / Linux package / `brew install jq`)
 - `python3` — optional; used by `install.sh` uninstall snippet only
-- Lead/worker CLIs you configure (`claude`, `oi`, …) must exist on **that machine**
+- Lead/worker CLIs you configure (`claude`, `pi`, `oi`, …) must exist on **that machine**
 
 On Windows, install [jq for Windows](https://jqlang.org/) or use Git Bash bundled tools.
 
 ## Worker reset line
 
-- Unix panes (bash): `exec oi --no-save --yolo`
+- Unix panes (bash): `exec pi --no-session --approve`
 - Windows: restart command without `exec` prefix (`registry.lua` detects OS)
 
 Use a Unix-like shell in Rex panes on Windows if you rely on `exec`.

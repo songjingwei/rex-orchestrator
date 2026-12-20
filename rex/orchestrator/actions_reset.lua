@@ -34,7 +34,7 @@ rex.action{
   title       = "Reset orchestrator worker",
   description = "Interrupt the worker pane (Ctrl+C) and re-run worker_reset_shell from the tab registry.",
   category    = "Orchestrator",
-  keywords    = "worker reset oi interrupt",
+  keywords    = "worker reset pi oi interrupt",
   args        = {
     worker   = "string",
     registry = "string?",

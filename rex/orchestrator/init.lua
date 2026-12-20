@@ -17,7 +17,7 @@ rex.action{
   title       = "New Orchestrator Tab (1 lead + workers)",
   description = "Open a tab with configured lead and worker agents (see local.lua).",
   category    = "Orchestrator",
-  keywords    = "agent claude oi layout tab",
+  keywords    = "agent claude pi oi layout tab",
   args        = {
     project       = "string?",
     lead_binary   = "string?",

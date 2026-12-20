@@ -1,6 +1,6 @@
 # Rex Orchestrator
 
-One-command Rex layout for **multi-agent development**: one **lead** pane (Claude Code) and four **worker** panes (oi), plus conventions for dispatch, review, commit, and resetting worker context.
+One-command Rex layout for **multi-agent development**: one **lead** pane (Claude Code) and four **worker** panes (pi), plus conventions for dispatch, review, commit, and resetting worker context.
 
 This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex config module** (`init.lua` + Lua) you install under `~/.config/rex/`, with optional Agent skills and shell helpers.
 
@@ -20,7 +20,7 @@ This is **not** a Rex "plugin" (Rex has no plugin store). It is a **small Rex co
 
 - [Rex](https://www.superlogical.com/rex/) (`rex` CLI, server running locally)
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`claude` on `PATH`) for the lead pane
-- [oi](https://github.com/superlogical/oi) (or another worker CLI) on `PATH`
+- [pi](https://github.com/earendil-works/pi) (or another worker CLI such as oi) on `PATH`
 - `jq` for install script and registry lookup (recommended)
 
 Configure agents: run **`./bin/orchestrator-config.sh`** or edit `~/.config/rex-orchestrator/user.json` ([docs/configuration.md](docs/configuration.md)). Optional: `local.lua` for advanced overrides.
