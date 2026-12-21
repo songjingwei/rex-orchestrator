@@ -57,37 +57,49 @@ rex.action{
   run         = function(ctx, args)
     local project = resolve_project(args, ctx)
     local tab_cfg = overrides.apply_tab_args(cfg, args)
-    local w, err = rex.session.new_window{
-      session_id   = ctx.session_id,
-      window_label = tab_cfg.window_label,
-      layout       = layout.build(tab_cfg, project),
+    local win_opts = {
+      session_id = ctx.session_id,
+      layout     = layout.build(tab_cfg, project),
     }
+    if type(tab_cfg.window_label) == "string" and tab_cfg.window_label ~= "" then
+      win_opts.window_label = tab_cfg.window_label
+    end
+    local w, err = rex.session.new_window(win_opts)
     if err ~= nil then
       error(err, 0)
     end
 
     local ids = layout.assign_block_ids(tab_cfg, w.block_ids or {})
     local reset_shells = {}
+    local reset_commands = {}
+    local configured_resets = tab_cfg.worker_reset_commands or {}
     for label, cmd in pairs(tab_cfg.worker_commands or {}) do
       local shell, serr = registry.worker_reset_shell(cmd)
       if serr ~= nil then
         error("worker_reset_shell " .. label .. ": " .. tostring(serr), 0)
       end
       reset_shells[label] = shell
+      reset_commands[label] = registry.worker_reset_command(cmd, configured_resets[label])
     end
-    local default_reset = reset_shells.W1 or reset_shells[tab_cfg.worker_labels and tab_cfg.worker_labels[1]]
+    local first_label = tab_cfg.worker_labels and tab_cfg.worker_labels[1]
+    local default_reset = reset_shells.W1 or (first_label and reset_shells[first_label])
+    local default_reset_cmd = reset_commands.W1
+      or (first_label and reset_commands[first_label])
+      or "/new"
 
     local reg_path, rerr = registry.write(tab_cfg.registry_dir, w.window_id, {
-      session_id          = ctx.session_id,
-      project             = project,
-      lead                = ids.lead,
-      workers             = ids.workers,
-      worker_cwd          = tab_cfg.worker_cwd,
-      lead_command        = tab_cfg.lead_command,
-      worker_command      = tab_cfg.worker_command,
-      worker_commands     = tab_cfg.worker_commands,
-      worker_reset_shell  = default_reset,
-      worker_reset_shells = reset_shells,
+      session_id            = ctx.session_id,
+      project               = project,
+      lead                  = ids.lead,
+      workers               = ids.workers,
+      worker_cwd            = tab_cfg.worker_cwd,
+      lead_command          = tab_cfg.lead_command,
+      worker_command        = tab_cfg.worker_command,
+      worker_commands       = tab_cfg.worker_commands,
+      worker_reset_command  = default_reset_cmd,
+      worker_reset_commands = reset_commands,
+      worker_reset_shell    = default_reset,
+      worker_reset_shells   = reset_shells,
     })
     if rerr ~= nil then
       error("registry: " .. tostring(rerr), 0)

@@ -9,22 +9,27 @@ local function resolve_registry_path(args)
 end
 
 local function terminal_creator()
-  return cfg.terminal_flavor or "com.superlogical.terminal.shell"
+  return "com.superlogical.terminal"
 end
 
-local function send_worker_reset(session_id, block_id, shell_line)
+local function send_worker_reset(session_id, block_id, reset_cmd)
   local creator = terminal_creator()
-  local _, err = rex.block.call(creator, "input", {
+  local _, err = rex.block.call(creator, "write", {
     session_id = session_id,
     block_id   = block_id,
-    parts      = {
-      { key = "ctrl+c" },
-      { text = shell_line },
-      { key = "enter" },
-    },
+    data       = reset_cmd,
   })
   if err ~= nil then
     return nil, err
+  end
+  rex.sleep(0.15)
+  local _, err2 = rex.block.call(creator, "write", {
+    session_id = session_id,
+    block_id   = block_id,
+    data       = "\r",
+  })
+  if err2 ~= nil then
+    return nil, err2
   end
   return true
 end
@@ -32,9 +37,9 @@ end
 rex.action{
   name        = "orchestrator_reset_worker",
   title       = "Reset orchestrator worker",
-  description = "Interrupt the worker pane (Ctrl+C) and re-run worker_reset_shell from the tab registry.",
+  description = "Clear a worker pane's context by sending its slash reset command (/new or /clear).",
   category    = "Orchestrator",
-  keywords    = "worker reset pi oi interrupt",
+  keywords    = "worker reset clear new pi oi claude",
   args        = {
     worker   = "string",
     registry = "string?",
@@ -65,19 +70,15 @@ rex.action{
       error("unknown worker: " .. worker, 0)
     end
 
-    local shells = reg.worker_reset_shells
-    local shell_line = type(shells) == "table" and shells[worker] or nil
-    if shell_line == nil or shell_line == "" then
-      shell_line = reg.worker_reset_shell
+    local reset_cmds = reg.worker_reset_commands
+    local reset_cmd = type(reset_cmds) == "table" and reset_cmds[worker] or nil
+    if reset_cmd == nil or reset_cmd == "" then
+      reset_cmd = reg.worker_reset_command
     end
-    if shell_line == nil or shell_line == "" then
+    if reset_cmd == nil or reset_cmd == "" then
       local cmds = reg.worker_commands
       local cmd = type(cmds) == "table" and cmds[worker] or reg.worker_command
-      local built, berr = registry.worker_reset_shell(cmd)
-      if berr ~= nil then
-        error("worker_reset_shell: " .. tostring(berr), 0)
-      end
-      shell_line = built
+      reset_cmd = registry.worker_reset_command(cmd)
     end
 
     local session_id = reg.session_id or ctx.session_id
@@ -85,7 +86,7 @@ rex.action{
       error("no session_id in registry or context", 0)
     end
 
-    local _, serr = send_worker_reset(session_id, block_id, shell_line)
+    local _, serr = send_worker_reset(session_id, block_id, reset_cmd)
     if serr ~= nil then
       error(tostring(serr), 0)
     end
@@ -93,6 +94,7 @@ rex.action{
     return {
       worker   = worker,
       block_id = block_id,
+      command  = reset_cmd,
       registry = reg_path,
     }
   end,

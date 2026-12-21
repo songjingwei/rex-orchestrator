@@ -15,6 +15,7 @@ local function merge_role(cfg, role, t)
   if t.harness then cfg[p .. "harness"] = t.harness end
   if t.extra_args then cfg[p .. "extra_args"] = t.extra_args end
   if t.command then cfg[p .. "command"] = t.command end
+  if t.reset_command then cfg[p .. "reset_command"] = t.reset_command end
 end
 
 function M.apply(cfg, path)

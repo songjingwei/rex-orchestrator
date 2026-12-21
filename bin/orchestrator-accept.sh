@@ -50,8 +50,14 @@ BLOCK=$(echo "$REG" | jq -r --arg w "$WORKER" '.workers[$w] // empty')
 PROJECT=$(echo "$REG" | jq -r '.project')
 WT=$(echo "$REG" | jq -r --arg w "$WORKER" '.worker_cwd[$w] // empty')
 CWD="${WT:-$PROJECT}"
-RESET_SHELL=$(echo "$REG" | jq -r --arg w "$WORKER" '
-  .worker_reset_shells[$w] // .worker_reset_shell // "exec pi --no-session --approve"
+RESET_CMD=$(echo "$REG" | jq -r --arg w "$WORKER" '
+  .worker_reset_commands[$w]
+  // .worker_reset_command
+  // (
+    (.worker_commands[$w][0] // .worker_command[0] // "")
+    | split("/") | last
+    | if . == "claude" then "/clear" else "/new" end
+  )
 ')
 
 if [[ -z "$BLOCK" || "$BLOCK" == "null" ]]; then
@@ -69,11 +75,11 @@ git -C "$CWD" diff --cached --quiet && echo "Nothing to commit in $CWD" && exit 
 git -C "$CWD" commit -m "$MESSAGE"
 
 if [[ "$NO_RESET" == true ]]; then
-  echo "Committed in $CWD ($WORKER); skipped pane reset (--no-reset)"
+  echo "Committed in $CWD ($WORKER); skipped context reset (--no-reset)"
   exit 0
 fi
 
-rex send-key -b "$BLOCK" ctrl+c || true
-sleep 0.3
-rex send -b "$BLOCK" "$RESET_SHELL" && rex send-key -b "$BLOCK" enter
-echo "Committed in $CWD and reset $WORKER ($BLOCK)"
+rex send -b "$BLOCK" "$RESET_CMD"
+sleep 0.15
+rex send-key -b "$BLOCK" enter
+echo "Committed in $CWD and cleared $WORKER ($BLOCK via $RESET_CMD)"

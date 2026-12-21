@@ -24,6 +24,7 @@ function M.apply_tab_args(cfg, args)
   c.lead_command = nil
   c.worker_command = nil
   c.worker_commands = nil
+  c.worker_reset_commands = nil
   commands.apply(c)
   return c
 end

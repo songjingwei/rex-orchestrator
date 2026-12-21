@@ -10,7 +10,8 @@ return {
   lead_command = { "claude" },
   worker_command = { "pi", "--no-session", "--approve" },
 
-  window_label = "Orchestrator",
+  -- Optional fixed tab name; leave nil so Rex / agent names the tab automatically.
+  -- window_label = "Orchestrator",
   lead_label = "Lead",
 
   registry_dir = os.getenv("HOME") .. "/.local/share/rex-orchestrator/registries",

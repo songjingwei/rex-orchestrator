@@ -68,6 +68,20 @@ function M.worker_reset_shell(worker_command)
   return "exec " .. table.concat(worker_command, " ")
 end
 
+function M.worker_reset_command(worker_command, explicit)
+  if type(explicit) == "string" and explicit ~= "" then
+    return explicit
+  end
+  local binary = type(worker_command) == "table" and worker_command[1] or nil
+  if type(binary) == "string" then
+    local base = binary:match("([^/\\]+)$") or binary
+    if base == "claude" then
+      return "/clear"
+    end
+  end
+  return "/new"
+end
+
 function M.read(path)
   local f, ferr = io.open(path, "r")
   if f == nil then

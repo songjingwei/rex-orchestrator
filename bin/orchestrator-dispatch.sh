@@ -1,21 +1,48 @@
 #!/usr/bin/env bash
 # Send a task prompt to a worker pane using the latest registry.
+# Clears the worker's context first (/new or /clear) unless --keep-context is passed.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-WORKER="${1:-}"
-MESSAGE="${2:-}"
+WORKER=""
+MESSAGE=""
+KEEP_CONTEXT=false
 REGISTRY="${REGISTRY:-}"
 
 usage() {
   cat <<EOF
-Usage: orchestrator-dispatch.sh Wn [custom message]
+Usage: orchestrator-dispatch.sh [--keep-context] Wn [custom message]
 
 Default message: Read tasks/Wn.md and implement. When finished, reply DONE and list files changed.
 
-  REGISTRY=path   Use a specific registry JSON file
+  -k, --keep-context  Do not send /new (or /clear) before dispatching (keep prior context)
+  REGISTRY=path       Use a specific registry JSON file
 EOF
 }
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -k|--keep-context)
+      KEEP_CONTEXT=true
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      if [[ -z "$WORKER" ]]; then
+        WORKER="$1"
+      elif [[ -z "$MESSAGE" ]]; then
+        MESSAGE="$1"
+      else
+        usage >&2
+        exit 1
+      fi
+      shift
+      ;;
+  esac
+done
 
 if [[ -z "$WORKER" ]]; then
   usage >&2
@@ -45,6 +72,27 @@ if [[ -z "$BLOCK" || "$BLOCK" == "null" ]]; then
   exit 2
 fi
 
+if [[ "$KEEP_CONTEXT" != true ]]; then
+  RESET_CMD=$(echo "$REG" | jq -r --arg w "$WORKER" '
+    .worker_reset_commands[$w]
+    // .worker_reset_command
+    // (
+      (.worker_commands[$w][0] // .worker_command[0] // "")
+      | split("/") | last
+      | if . == "claude" then "/clear" else "/new" end
+    )
+  ')
+  rex send -b "$BLOCK" "$RESET_CMD"
+  sleep 0.15
+  rex send-key -b "$BLOCK" enter
+  sleep 0.4
+fi
+
 rex send -b "$BLOCK" "$MESSAGE"
+sleep 0.1
 rex send-key -b "$BLOCK" enter
-echo "Dispatched to $WORKER ($BLOCK)"
+if [[ "$KEEP_CONTEXT" == true ]]; then
+  echo "Dispatched to $WORKER ($BLOCK, kept context)"
+else
+  echo "Dispatched to $WORKER ($BLOCK, cleared via $RESET_CMD)"
+fi

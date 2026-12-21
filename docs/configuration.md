@@ -56,10 +56,12 @@ Merge order: **defaults → user.json → local.lua → commands.apply**.
 
 See previous sections in git history or `templates/local.lua.example` for `lead_binary`, `workers.Wn`, etc.
 
-## Model flags
+## Model flags & context reset
 
-- **claude**: `--model`, `--agent`; default yolo: `--dangerously-skip-permissions` (in `extra_args`). Lead 还会通过 `lead_append_system_prompt` 追加 `--append-system-prompt`，告诉 Claude Code 自己是编排器 Lead。
-- **pi**: `--model provider/model`; default: `--no-session` `--approve`（pi 默认不逐条询问工具权限）
-- **oi**: `-m provider/model`; yolo 参数为 `--yolo`（配合 `--no-save`），如需改回：`"binary": "oi", "extra_args": ["--no-save", "--yolo"]`
+- **claude**: `--model`, `--agent`; default yolo: `--dangerously-skip-permissions` (in `extra_args`); reset command: `/clear`. Lead 还会通过 `lead_append_system_prompt` 追加 `--append-system-prompt`，告诉 Claude Code 自己是编排器 Lead。
+- **pi**: `--model provider/model`; default: `--no-session` `--approve`（pi 默认不逐条询问工具权限）; reset command: `/new`
+- **oi**: `-m provider/model`; yolo 参数为 `--yolo`（配合 `--no-save`），reset command: `/new`；如需改回：`"binary": "oi", "extra_args": ["--no-save", "--yolo"]`
+
+如需自定义清空上下文命令，可在 `user.json` 的 `workers.reset_command` 或 `local.lua` 的 `worker_reset_command` / `workers.Wn.reset_command` 中覆盖。
 
 To disable: remove those entries from `user.json` `extra_args` or `local.lua` `lead_extra_args` / `worker_extra_args`, then `rex config reload`.

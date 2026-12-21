@@ -87,7 +87,7 @@ $ORCH/bin/orchestrator-registry.sh window:UUID  # 指定 window
 - `lead` — Lead 窗格 block id  
 - `workers.W1` … `W4` — Worker block id  
 - `worker_cwd` — 各 worker 的 git worktree（若配置）  
-- `worker_commands` / `worker_reset_shells` — accept 后如何重启该 worker
+- `worker_commands` / `worker_reset_commands` — 各 worker 启动命令与清空上下文命令（`/new` 或 `/clear`）
 
 环境变量：`REGISTRY=/path/to/foo.json` 可 override 给 `orchestrator-accept.sh` / `dispatch.sh`。
 
@@ -120,9 +120,11 @@ $ORCH/bin/orchestrator-new-task.sh W2 "简短任务标题"
 $ORCH/bin/orchestrator-dispatch.sh W2
 # 或自定义首条消息：
 $ORCH/bin/orchestrator-dispatch.sh W2 "Read tasks/W2.md. Implement only that scope. Do not git commit. Reply DONE when finished."
+# 追问/按 review 意见修改时保留上一轮上下文：
+$ORCH/bin/orchestrator-dispatch.sh --keep-context W2 "修复第 42 行的边界问题，完成后回复 DONE"
 ```
 
-底层等价于对 `workers.W2` 对应 block 做 `rex send` + Enter。
+默认会在派活前先给 `workers.W2` 发送清空上下文命令（`pi`/`oi` 发 `/new`，`claude` 发 `/clear`），再 `rex send` 任务消息 + Enter；加 `--keep-context` 可跳过清空。
 
 ### 5.4 监控
 
@@ -149,13 +151,13 @@ git -C "$CWD" diff
 
 对照 `tasks/W2.md` 的 Acceptance criteria。
 
-### 5.6 验收通过 → commit + 重置 worker
+### 5.6 验收通过 → commit + 清空 worker 上下文
 
 ```bash
 $ORCH/bin/orchestrator-accept.sh W2 "feat(scope): 人类可读的 commit message"
-# 只提交、不重启 worker：
+# 只提交、不清空上下文：
 $ORCH/bin/orchestrator-accept.sh W2 "feat: ..." --no-reset
-# 仅重置窗格：
+# 仅清空 worker 上下文（发送 /new 或 /clear）：
 rex do orchestrator_reset_worker worker=W2
 ```
 

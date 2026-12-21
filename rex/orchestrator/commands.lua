@@ -117,7 +117,44 @@ function M.resolve_all_worker_commands(cfg)
   return map
 end
 
--- Mutates cfg: lead_command, worker_command (default), worker_commands map.
+-- Default in-agent slash command to clear context without killing the process.
+function M.default_reset_command(binary, harness)
+  local h = M.infer_harness(binary, harness)
+  if h == "claude" then
+    return "/clear"
+  end
+  return "/new"
+end
+
+function M.resolve_worker_reset_command(cfg, label, resolved_cmd)
+  local overrides = cfg.workers
+  local o = type(overrides) == "table" and overrides[label] or nil
+  if type(o) == "table" and type(o.reset_command) == "string" and o.reset_command ~= "" then
+    return o.reset_command
+  end
+  if type(cfg.worker_reset_command) == "string" and cfg.worker_reset_command ~= "" then
+    return cfg.worker_reset_command
+  end
+  local binary = (type(resolved_cmd) == "table" and resolved_cmd[1])
+    or (type(o) == "table" and o.binary)
+    or cfg.worker_binary
+  local harness = (type(o) == "table" and o.harness) or cfg.worker_harness
+  return M.default_reset_command(binary, harness)
+end
+
+function M.resolve_all_worker_reset_commands(cfg)
+  local labels = cfg.worker_labels or {}
+  local n = math.min(cfg.worker_count or 4, #labels)
+  local cmds = cfg.worker_commands or {}
+  local map = {}
+  for i = 1, n do
+    local label = labels[i]
+    map[label] = M.resolve_worker_reset_command(cfg, label, cmds[label])
+  end
+  return map
+end
+
+-- Mutates cfg: lead_command, worker_command (default), worker_commands, worker_reset_commands.
 function M.apply(cfg)
   local semantic_lead = cfg.lead_binary
     or (cfg.lead_model and cfg.lead_model ~= "")
@@ -147,6 +184,8 @@ function M.apply(cfg)
   else
     cfg.worker_command = M.resolve_worker_command(cfg, "W1")
   end
+
+  cfg.worker_reset_commands = M.resolve_all_worker_reset_commands(cfg)
   return cfg
 end
 

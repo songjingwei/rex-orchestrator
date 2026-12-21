@@ -29,11 +29,14 @@ return {
   worker_harness = nil,
   worker_extra_args = { "--no-session", "--approve" },
   worker_command = nil,
+  -- Optional slash command to clear worker context (nil = auto: "/new" for pi/oi, "/clear" for claude).
+  worker_reset_command = nil,
 
   -- Optional per-worker overrides: workers.W1 = { model = "...", binary = "pi", command = { ... } }
   workers = {},
 
-  window_label = "Orchestrator",
+  -- Leave nil so Rex names the tab (e.g. from the running agent/terminal); set a string to pin it.
+  window_label = nil,
   lead_label = "Lead",
   registry_dir = paths.registry_dir(),
   default_project = paths.home_dir(),
