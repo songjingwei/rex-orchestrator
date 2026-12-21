@@ -50,6 +50,8 @@ orchestrator-config.sh set workers.model anthropic/claude-sonnet-4-6
 
 Merge order: **defaults → user.json → local.lua → commands.apply**.
 
+`default_project` is only a fallback: `orchestrator_tab` uses `project=` if given, otherwise the cwd of the pane it was invoked from (via the terminal `process` method), and falls back to `default_project` only when that cwd can't be read.
+
 ## Semantic fields (local.lua only)
 
 See previous sections in git history or `templates/local.lua.example` for `lead_binary`, `workers.Wn`, etc.

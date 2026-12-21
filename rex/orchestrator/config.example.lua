@@ -15,7 +15,7 @@ return {
 
   registry_dir = os.getenv("HOME") .. "/.local/share/rex-orchestrator/registries",
 
-  -- Default cwd when project= is omitted
+  -- Fallback cwd when project= is omitted and the current pane's cwd can't be read
   default_project = os.getenv("HOME") .. "/Projects",
 
   -- Optional per-worker cwd (e.g. git worktrees). Keys: W1..Wn. Unset workers use project.

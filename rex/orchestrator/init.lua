@@ -5,9 +5,37 @@ local overrides = require("orchestrator.overrides")
 
 require("orchestrator.actions_reset")
 
-local function resolve_project(args)
+-- cwd of the pane the action was invoked from (foreground process, then shell).
+local function current_block_cwd(ctx)
+  if type(ctx) ~= "table" then
+    return nil
+  end
+  local session_id, block_id = ctx.session_id, ctx.block_id
+  if type(session_id) ~= "string" or type(block_id) ~= "string" or block_id == "" then
+    return nil
+  end
+  local ok, res = pcall(rex.block.call, "com.superlogical.terminal", "process", {
+    session_id = session_id,
+    block_id   = block_id,
+  })
+  if not ok or type(res) ~= "table" then
+    return nil
+  end
+  local proc = res.foreground or res.child
+  if type(proc) == "table" and type(proc.cwd) == "string" and proc.cwd ~= "" then
+    return proc.cwd
+  end
+  return nil
+end
+
+-- project= arg > cwd of the current pane > cfg.default_project.
+local function resolve_project(args, ctx)
   if args and args.project and args.project ~= "" then
     return args.project
+  end
+  local cwd = current_block_cwd(ctx)
+  if cwd then
+    return cwd
   end
   return cfg.default_project
 end
@@ -15,7 +43,7 @@ end
 rex.action{
   name        = "orchestrator_tab",
   title       = "New Orchestrator Tab (1 lead + workers)",
-  description = "Open a tab with configured lead and worker agents (see local.lua).",
+  description = "Open a tab with configured lead and worker agents (see local.lua). Defaults to the current pane's directory.",
   category    = "Orchestrator",
   keywords    = "agent claude pi oi layout tab",
   args        = {
@@ -27,7 +55,7 @@ rex.action{
     worker_model  = "string?",
   },
   run         = function(ctx, args)
-    local project = resolve_project(args)
+    local project = resolve_project(args, ctx)
     local tab_cfg = overrides.apply_tab_args(cfg, args)
     local w, err = rex.session.new_window{
       session_id   = ctx.session_id,

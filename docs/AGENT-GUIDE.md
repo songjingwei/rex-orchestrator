@@ -69,6 +69,8 @@ $ORCH/bin/orchestrator-config.sh show
 
 **注意**：点击 Rex 标签栏 **「+」** 一般是空 tab（`client.tab.new`），**不会**自动 1+4 布局。
 
+**project 解析顺序**：显式 `project=...` → 触发 action 的当前窗格进程 cwd（`Ctrl+b c` 时就是当前 pane 所在目录）→ 配置里的 `default_project`（`local.lua` / `user.json`）。
+
 ---
 
 ## 4. Registry（Lead / 派活前必读）
